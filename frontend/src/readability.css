@@ -1,0 +1,89 @@
+:root { font-size: 15px; }
+body { font-size: 15px; }
+.eyebrow { font-size: 11px; }
+.muted { font-size: 14px; }
+.nav-link { font-size: 14px; }
+.nav-count { font-size: 12px; }
+.account-name { font-size: 14px; }
+.logout-button { font-size: 13px; }
+.page-heading h1 { font-size: 34px; }
+.date-chip { font-size: 11px; }
+.button { font-size: 13px; }
+.stat-label { font-size: 13px; }
+.action-stat strong { font-size: 15px; }
+.profile-person strong, .detail-row > strong, .detail-row { font-size: 13px; }
+.profile-person p, .recent-copy span { font-size: 12px; }
+.detail-row > span { font-size: 12px; }
+.text-button { font-size: 12px; }
+.recent-copy strong { font-size: 13px; }
+.quantity-pill { font-size: 12px; }
+.empty-state strong { font-size: 14px; }
+.empty-state p { font-size: 12px; }
+.inventory-summary > div { font-size: 12px; }
+.inventory-summary strong { font-size: 13px; }
+.section-label h2 { font-size: 16px; }
+.section-label span { font-size: 11px; }
+.availability { font-size: 10px; }
+.device-category { font-size: 10px; }
+.device-info h3 { font-size: 15px; }
+.device-info p { font-size: 11px; }
+.stock-line { font-size: 10px; }
+.limit-copy { font-size: 10px; }
+.quantity-control span { font-size: 12px; }
+.claim-bar strong { font-size: 13px; }
+.claim-bar span { font-size: 11px; }
+.claim-modal h2 { font-size: 20px; }
+.claim-modal > .muted, .modal-item-name, .modal-items li > strong,
+.modal-total, .modal-total strong { font-size: 12px; }
+.modal-item-name small { font-size: 10px; }
+.admin-tab { font-size: 12px; }
+.admin-form-panel h2, .employee-list-heading h2 { font-size: 19px; }
+.admin-form-panel .muted { font-size: 13px; }
+.admin-form label, .profile-form label, .form-stack label { font-size: 12px; }
+.profile-form input, .form-stack input, .form-stack textarea { font-size: 13px; }
+.field-help { font-size: 11px; }
+.employee-count, .employee-toolbar input, .employee-toolbar > span,
+.employee-pagination, .employee-table td, .employee-table td strong,
+.employee-table td code { font-size: 12px; }
+.employee-table th { font-size: 11px; }
+.employee-table th, .employee-table td { padding: 13px 15px; }
+.toast { font-size: 13px; }
+.center-page { font-size: 14px; }
+.auth-aside h1 { font-size: 48px; }
+.aside-copy { font-size: 15px; }
+.aside-foot { font-size: 12px; }
+.auth-card h2 { font-size: 29px; }
+.auth-card label { font-size: 13px; }
+.auth-card input { font-size: 15px; }
+.auth-switch { font-size: 12px; }
+.inventory-toolbar { display:flex; align-items:center; justify-content:space-between; margin:-15px 0 18px; color:#778294; font-size:13px; }
+.view-toggle { display:inline-flex; gap:3px; padding:3px; background:#f0f2f6; border:1px solid #e6e9ef; border-radius:8px; }
+.view-toggle button { border:0; border-radius:6px; background:transparent; color:#687587; padding:7px 11px; font-size:12px; font-weight:600; }
+.view-toggle button.selected { color:#315ee8; background:#fff; box-shadow:0 1px 4px #18223015; }
+.device-table-wrap { overflow:auto; border:1px solid #e8ebf1; border-radius:9px; background:#fff; box-shadow:var(--shadow); }
+.device-table { width:100%; border-collapse:collapse; text-align:left; }
+.device-table th { background:#f8f9fb; color:#788394; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; padding:12px 15px; }
+.device-table td { border-top:1px solid #f0f2f5; color:#647184; font-size:13px; padding:13px 15px; vertical-align:middle; }
+.device-table td:first-child { min-width:240px; }
+.device-table td:first-child strong, .device-table td:first-child span, .device-table td:nth-child(2) small { display:block; }
+.device-table td:first-child strong { color:#263344; font-size:14px; margin-bottom:3px; }
+.device-table td:first-child span, .device-table td:nth-child(2) small { color:#8490a0; font-size:12px; }
+.device-table td:nth-child(2) small { margin-top:3px; }
+.stock-available { color:#13845b; font-weight:700; }
+.stock-unavailable { color:#a34a4a; font-weight:700; }
+.inventory-heading-actions { display:flex; align-items:center; gap:12px; }
+.admin-inventory-panel .device-table-wrap, .admin-inventory-panel .admin-device-grid { margin-top:17px; }
+.inventory-loading { margin-top:18px; }
+.admin-device-grid { grid-template-columns:repeat(3,1fr); }
+
+@media (max-width: 580px) {
+  .page-heading h1 { font-size: 28px; }
+  .auth-aside h1 { font-size: 40px; }
+  .inventory-summary > div { font-size: 10px; }
+  .inventory-summary strong { font-size: 11px; }
+  .inventory-toolbar { margin-top:-10px; }
+  .inventory-toolbar > span { font-size:12px; }
+  .inventory-heading-actions { align-items:flex-end; flex-direction:column; gap:7px; }
+  .admin-device-grid { grid-template-columns:1fr; }
+  .device-table { min-width:620px; }
+}

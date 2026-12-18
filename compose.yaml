@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-device_claims}
+      POSTGRES_USER: ${POSTGRES_USER:-device_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-device_app} -d ${POSTGRES_DB:-device_claims}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [app_net]
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      JWT_COOKIE_SECURE: ${JWT_COOKIE_SECURE:-false}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks: [app_net]
+
+  frontend:
+    build:
+      context: ./frontend
+      target: development
+    depends_on: [backend]
+    ports:
+      - "5173:5173"
+    networks: [app_net]
+
+volumes:
+  postgres_data:
+
+networks:
+  app_net:
+    driver: bridge

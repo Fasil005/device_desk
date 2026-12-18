@@ -1,0 +1,8 @@
+Flask>=3.1,<4
+Flask-Cors>=5,<6
+Flask-JWT-Extended>=4.7,<5
+Flask-Smorest>=0.45,<1
+Flask-SQLAlchemy>=3.1,<4
+marshmallow>=3.23,<5
+psycopg[binary]>=3.2,<4
+gunicorn>=23,<24
